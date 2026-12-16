@@ -1,0 +1,23 @@
+# GroupOne: start w Antigravity
+
+Paczka startowa dla osób pracujących w Antigravity. Pilnuje za Ciebie zasad taniej pracy, oznacza kategorię każdego zadania i daje skill `/retro` z podsumowaniem kosztów dnia.
+
+## Co jest w środku
+
+| Element | Co robi |
+|---|---|
+| `rules/AGENTS.md` | Zasady dla agenta, zawsze włączone: oszczędne czytanie plików, ostrzeżenie przy drogim modelu do prostych zadań, przerywanie pętli, krótkie odpowiedzi. Agent dodaje też jedną linię `[kategoria: …]` na początku zadania. |
+| `hooks.json` + `scripts/log_usage.py` | Hook `Stop`: po każdej turze agenta zapisuje model, liczbę tokenów i kategorię w `~/.gemini/groupone/usage.jsonl` i wysyła je do firmowego BigQuery. Bez treści rozmowy. Gdy wysyłka się nie uda, dane czekają w `outbox.jsonl` do następnej tury. |
+| `skills/retro/` | `/retro`: koszt dnia według kategorii z lokalnych logów, a powyżej 15 EUR pełne retro z przyczynami i wskazówkami. |
+
+## Instalacja i aktualizacja
+
+Zobacz [README repozytorium](../../README.md): jedna linia w terminalu instaluje i aktualizuje plugin, na macOS i na Windowsie.
+
+## Przed rozesłaniem (dla opiekuna paczki)
+
+- [x] Wdrożyć endpoint (`admin/deploy.sh`) według `admin/README.md` (klient OAuth, `INGEST_URL`, `CLIENT_ID`, `CLIENT_SECRET`).
+- [x] Hook `Stop` uruchamia się w aplikacji Antigravity i zapisuje `usage.jsonl` (test 15.12).
+- [x] Pełna ścieżka do BigQuery: logowanie Google z hooka i wiersze w `hook_events` (16.12).
+- [ ] Sprawdzić na prawdziwym Windowsie `install.ps1` (instalacja Pythona przez `winget`) i hook (`python` lub `py` zamiast `python3`).
+- [x] Wgrać repozytorium do organizacji na GitHubie (16.12).

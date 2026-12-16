@@ -1,0 +1,7 @@
+{
+  "groupone-usage-log": {
+    "Stop": [
+      { "type": "command", "command": "python3 ./scripts/log_usage.py || python ./scripts/log_usage.py || py ./scripts/log_usage.py", "timeout": 15 }
+    ]
+  }
+}
