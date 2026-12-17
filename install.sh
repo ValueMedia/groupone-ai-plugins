@@ -29,4 +29,13 @@ for p in "$@"; do
   echo "✓ $p $(python3 -c "import json; print(json.load(open('plugins/$p/plugin.json'))['version'])")"
 done
 
+# Logowanie Google od razu przy instalacji: w terminalu widać przeglądarkę i ewentualne błędy.
+# </dev/null, bo przy curl | bash na stdin jest reszta skryptu.
+AUTH="$DEST/groupone-antigravity/scripts/auth.py"
+if [ -f "$AUTH" ]; then
+  echo "Logowanie Google (pomiar kosztów)…"
+  python3 "$AUTH" login --if-needed </dev/null ||
+    echo "Logowanie się nie udało. Ponów je poleceniem: python3 ~/.gemini/config/plugins/groupone-antigravity/scripts/auth.py login"
+fi
+
 echo "Gotowe. Zamknij Antigravity (Cmd+Q) i uruchom ponownie."

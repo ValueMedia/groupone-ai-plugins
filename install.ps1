@@ -8,22 +8,25 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $plugins = if ($args.Count -gt 0) { $args } else { @('groupone-antigravity') }
 
-# Python: sprawdzamy, czy naprawde dziala, bo "python" bez instalacji to tylko skrot do Microsoft Store
-function Test-Python {
+# Python: sprawdzamy, czy naprawde dziala, bo "python" bez instalacji to tylko skrot do Microsoft Store.
+# Zwraca nazwe dzialajacego polecenia albo $null.
+function Find-Python {
     foreach ($exe in 'python3', 'python', 'py') {
         try {
             $v = & $exe --version 2>&1
-            if ($LASTEXITCODE -eq 0 -and "$v" -match '^Python 3\.') { return $true }
+            if ($LASTEXITCODE -eq 0 -and "$v" -match '^Python 3\.') { return $exe }
         } catch {}
     }
-    return $false
+    return $null
 }
 
-if (-not (Test-Python)) {
+$py = Find-Python
+if (-not $py) {
     Write-Host 'Brak Pythona 3. Instaluje przez winget (bez uprawnien administratora)...'
     winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
     $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')
-    if (-not (Test-Python)) {
+    $py = Find-Python
+    if (-not $py) {
         Write-Host 'Nie udalo sie zainstalowac Pythona. Zainstaluj go z python.org i uruchom ponownie.'
         return
     }
@@ -56,6 +59,16 @@ try {
         Remove-Item -Recurse -Force (Join-Path $target 'scripts\__pycache__') -ErrorAction SilentlyContinue
         $version = (Get-Content -Raw -Encoding UTF8 $manifest | ConvertFrom-Json).version
         Write-Host "OK $p $version"
+    }
+
+    # Logowanie Google od razu przy instalacji: w oknie widac przegladarke i ewentualne bledy
+    $auth = Join-Path $dest 'groupone-antigravity\scripts\auth.py'
+    if (Test-Path $auth) {
+        Write-Host 'Logowanie Google (pomiar kosztow)...'
+        & $py $auth login --if-needed
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Logowanie sie nie udalo. Ponow je poleceniem: $py `"$auth`" login"
+        }
     }
     Write-Host 'Gotowe. Zamknij Antigravity i uruchom ponownie.'
 } finally {

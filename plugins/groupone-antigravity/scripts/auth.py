@@ -1,6 +1,6 @@
 """Jednorazowe logowanie Google dla hooka paczki (OAuth dla aplikacji desktopowych, PKCE, zakres openid email).
 
-`python3 auth.py login` otwiera przeglądarkę, a po wyborze konta firmowego zapisuje token odświeżania
+`python3 auth.py login` otwiera przeglądarkę (instalator wywołuje je z --if-needed), a po wyborze konta firmowego zapisuje token odświeżania
 w ~/.gemini/groupone/auth.json. Hook wywołuje id_token(): zwraca token tożsamości Google (ważny godzinę),
 w razie potrzeby odświeżając go w tle. Zakres openid email nie daje żadnego dostępu do danych ani do GCP.
 Sekret klienta desktopowego nie jest tajny (tak traktuje go Google), dlatego może leżeć w paczce.
@@ -118,7 +118,7 @@ def login(wait_seconds=300):
         "client_id": CLIENT_ID, "redirect_uri": redirect, "response_type": "code", "scope": "openid email",
         "code_challenge": _b64(hashlib.sha256(verifier.encode()).digest()), "code_challenge_method": "S256",
         "access_type": "offline", "prompt": "consent", "hd": DOMAIN, "state": state})
-    print("Otwieram przeglądarkę. Jeśli się nie otworzy, wejdź na:\n" + url)
+    print(f"Otwieram przeglądarkę: wybierz konto @{DOMAIN}. Jeśli się nie otworzy, wejdź na:\n" + url)
     webbrowser.open(url)
 
     deadline = time.time() + wait_seconds
@@ -138,8 +138,41 @@ def login(wait_seconds=300):
     print(f"Zalogowano jako {email}.")
 
 
+def _last_line(path):
+    try:
+        lines = [l for l in path.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
+        return lines[-1] if lines else ""
+    except OSError:
+        return ""
+
+
+def status():
+    """Stan dla /wersja: logowanie, kolejka do wysyłki i ostatnie błędy (pliki lokalne, nic nie wysyłamy)."""
+    d = AUTH_FILE.parent
+    try:
+        queued = sum(1 for l in (d / "outbox.jsonl").read_text(encoding="utf-8").splitlines() if l.strip())
+    except OSError:
+        queued = 0
+    # state.json i usage.jsonl zapisywały też starsze wersje hooka, więc po aktualizacji nie ma fałszywego alarmu
+    times = [f.stat().st_mtime for f in (d / "last_run", d / "state.json", d / "usage.jsonl") if f.is_file()]
+    data = _load()
+    return {"hook_uruchomiony": time.strftime("%Y-%m-%d %H:%M", time.localtime(max(times))) if times else "",
+            "zalogowany": bool(data.get("refresh_token")), "email": data.get("email"),
+            "ostatnia_wysylka": _last_line(d / "last_sent"), "w_kolejce": queued,
+            "ostatni_blad_hooka": _last_line(d / "error.log"), "logowanie_w_tle": _last_line(d / "login.log")}
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["login"]:
-        login()
+    if sys.argv[1:2] == ["login"]:
+        # --if-needed (instalator): pomija logowanie, gdy zapisany token nadal działa
+        if "--if-needed" in sys.argv and id_token():
+            print(f"Logowanie Google: już zalogowano jako {email()}.")
+            sys.exit(0)
+        try:
+            login()
+        except urllib.error.URLError as e:
+            hint = (" Na macOS uruchom „Install Certificates.command” z katalogu /Applications/Python 3.x i spróbuj ponownie."
+                    if "CERTIFICATE_VERIFY_FAILED" in str(e) else " Sprawdź połączenie z internetem lub VPN.")
+            sys.exit(f"Logowanie nie powiodło się: {e}.{hint}")
     else:
-        print(json.dumps({"zalogowany": bool(_load().get("refresh_token")), "email": _load().get("email")}))
+        print(json.dumps(status(), ensure_ascii=False, indent=2))

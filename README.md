@@ -20,10 +20,36 @@ Paczka pilnuje zasad taniej pracy, oznacza kategorię każdego zadania i daje sk
 
    Na Windowsie skrypt sam zainstaluje Pythona, jeśli go nie masz. Na macOS przy braku Pythona system zaproponuje instalację narzędzi deweloperskich: zgódź się i uruchom polecenie ponownie.
 
-2. Zamknij Antigravity (Cmd+Q na macOS) i uruchom ponownie.
-3. Po instalacji Pythona na Windowsie wyloguj się i zaloguj ponownie do systemu, jeśli plugin nie zbiera danych.
-4. W **Plugins → Installed** powinien być „GroupOne: start w Antigravity”.
-5. Po pierwszej rozmowie z agentem otworzy się logowanie Google. Wybierz konto `@groupone.com.pl`. Zrobisz to tylko raz.
+2. Pod koniec instalacji otworzy się logowanie Google. Wybierz konto `@groupone.com.pl` i poczekaj, aż w terminalu pojawi się „Zalogowano jako …”. Robisz to tylko raz; przy aktualizacji krok jest pomijany.
+3. Zamknij Antigravity (Cmd+Q na macOS) i uruchom ponownie.
+4. Po instalacji Pythona na Windowsie wyloguj się i zaloguj ponownie do systemu, jeśli plugin nie zbiera danych.
+5. W **Plugins → Installed** powinien być „GroupOne: start w Antigravity”. Wpisz `/wersja`: w linii „Pomiar kosztów” powinno być „działa”.
+
+## Plugin nie zbiera danych
+
+Wpisz w Antigravity `/wersja` i zobacz linię „Pomiar kosztów”. Sprawdza po kolei trzy rzeczy:
+
+1. **„Hook pomiaru jeszcze się nie uruchomił”:** tuż po instalacji to normalne, bo hook działa po zakończeniu odpowiedzi agenta. Wpisz `/wersja` jeszcze raz. Jeśli dalej to samo, zamknij Antigravity całkowicie (Cmd+Q na macOS) i uruchom ponownie. Na Windowsie po świeżej instalacji Pythona wyloguj się i zaloguj do systemu.
+2. **„Brak logowania Google”:** zaloguj się ręcznie poleceniem poniżej.
+3. **„… wpisów czeka na wysyłkę”:** wyślij opiekunowi pluginu zrzut odpowiedzi `/wersja`.
+
+Ręczne logowanie (przy błędzie wyślij zrzut ekranu terminala):
+
+**macOS** (Terminal):
+
+```bash
+python3 ~/.gemini/config/plugins/groupone-antigravity/scripts/auth.py login
+```
+
+**Windows** (PowerShell; jeśli `py` nie działa, wpisz `python`):
+
+```powershell
+py "$HOME\.gemini\config\plugins\groupone-antigravity\scripts\auth.py" login
+```
+
+Najczęstsze problemy:
+- **`CERTIFICATE_VERIFY_FAILED` na macOS:** uruchom `open "/Applications/Python 3."*/Install\ Certificates.command` i zaloguj się ponownie.
+- **„Zaloguj się kontem w domenie groupone.com.pl”:** w przeglądarce wybrano konto prywatne. Zaloguj się ponownie kontem firmowym.
 
 ## Jak korzystać
 

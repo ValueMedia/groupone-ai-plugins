@@ -99,8 +99,10 @@ def start_login():
     if auth.login_recently_started():
         return
     kw = {"creationflags": 0x00000008} if os.name == "nt" else {"start_new_session": True}  # DETACHED_PROCESS
-    subprocess.Popen([sys.executable, str(Path(__file__).with_name("auth.py")), "login"],
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **kw)
+    # wynik logowania (np. błąd certyfikatów) trafia do login.log, żeby /wersja mogła go pokazać
+    with (DIR / "login.log").open("w", encoding="utf-8") as log:
+        subprocess.Popen([sys.executable, str(Path(__file__).with_name("auth.py")), "login"],
+                         stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, **kw)
 
 
 def send_outbox():
@@ -118,9 +120,25 @@ def send_outbox():
     with urllib.request.urlopen(req, timeout=4) as r:
         if r.status == 200:
             OUTBOX.unlink()
+            (DIR / "last_sent").write_text(time.strftime("%Y-%m-%d %H:%M"))
+
+
+def log_error(e):
+    """Błąd hooka do lokalnego error.log (ostatnie 50 wpisów); /wersja pokazuje ostatni. Nigdzie go nie wysyłamy."""
+    try:
+        f = DIR / "error.log"
+        old = f.read_text(encoding="utf-8").splitlines()[-49:] if f.is_file() else []
+        line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} v{PLUGIN_VERSION} {type(e).__name__}: {str(e)[:300]}"
+        DIR.mkdir(parents=True, exist_ok=True)
+        f.write_text("\n".join(old + [line]) + "\n", encoding="utf-8")
+    except Exception:
+        pass
 
 
 def main():
+    # znacznik uruchomienia: /wersja po nim poznaje, czy Antigravity w ogóle wywołuje hook
+    DIR.mkdir(parents=True, exist_ok=True)
+    (DIR / "last_run").write_text(time.strftime("%Y-%m-%d %H:%M"))
     payload = json.load(sys.stdin)
     if (DIR / "debug").exists():
         # Tryb diagnostyczny (włącza plik ~/.gemini/groupone/debug): pełne wejście hooka, tylko lokalnie.
@@ -150,4 +168,5 @@ if __name__ == "__main__":
         main()
     except Exception as e:  # hook nigdy nie może zatrzymać pracy agenta
         print(f"log_usage: {e}", file=sys.stderr)
+        log_error(e)
     print(json.dumps({"decision": "allow"}))
