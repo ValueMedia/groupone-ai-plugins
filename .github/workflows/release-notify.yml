@@ -1,0 +1,21 @@
+# Powiadomienie na kanale Google Chat o nowym pluginie albo nowej wersji pluginu
+name: Powiadomienie o wydaniu
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/*/plugin.json"]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wiadomość do Google Chat
+        env:
+          GCHAT_WEBHOOK_URL: ${{ secrets.GCHAT_WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: python3 .github/scripts/release_notify.py

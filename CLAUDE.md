@@ -9,6 +9,7 @@ Firmowe pluginy GroupOne dla Google Antigravity (edycja Enterprise, projekt GCP 
 | `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: `rules/AGENTS.md` (zasady i tag kategorii), `hooks.json` + `scripts/log_usage.py` (pomiar), `scripts/auth.py` (logowanie Google), `scripts/update_check.py` (podpowiedź o nowej wersji przy `SessionStart`), `skills/koszty/` (`/koszty`) |
 | `admin/` | Infrastruktura: Cloud Function `ingest/`, `bigquery.sql`, `deploy.sh`. U użytkowników się nie instaluje |
 | `install.sh`, `install.ps1` | Kopiują pluginy z `plugins/` do `~/.gemini/config/plugins/` (macOS i Linux, Windows). Uruchomione jedną linią z sieci (`curl … \| bash`, `irm … \| iex`) pobierają paczkę z gałęzi `main`. `install.ps1` instaluje Pythona przez `winget`, a komunikaty ma bez polskich znaków (PowerShell 5.1). |
+| `.github/` | Workflow `release-notify.yml` i skrypt `scripts/release_notify.py`: powiadomienie w Google Chat o nowym pluginie lub nowej wersji. Test bez wysyłki: `BEFORE=<commit> python3 .github/scripts/release_notify.py` |
 | `README.md` | Instrukcja dla użytkownika, a na dole sekcja dla opiekunów |
 
 ## Przepływ danych
@@ -70,7 +71,7 @@ Potem restart Antigravity.
 1. Podnieś `version` w `plugins/<plugin>/plugin.json`. Hook czyta wersję z tego pliku, a w BigQuery trafia ona do kolumny `plugin_version`.
 2. `bash install.sh` i test w Antigravity.
 3. Commit i push.
-4. Ogłoszenie na kanale. Użytkownicy aktualizują przez `/plugin-update` albo ponownie uruchamiając linię instalacyjną z README. Push na `main` od razu trafia do każdego, kto ją uruchomi.
+4. Ogłoszenie na kanale Google Chat idzie samo: workflow `.github/workflows/release-notify.yml` przy zmianie `version` (albo nowym `plugin.json`) wysyła wiadomość „G1 Plugins” przez webhook z sekretu `GCHAT_WEBHOOK_URL`. Użytkownicy aktualizują przez `/plugin-update` albo ponownie uruchamiając linię instalacyjną z README. Push na `main` od razu trafia do każdego, kto ją uruchomi.
 
 **Nowe pole w danych** wymaga zmian w trzech miejscach naraz:
 1. `log_usage.py`;

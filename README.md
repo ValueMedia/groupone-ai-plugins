@@ -89,6 +89,6 @@ Pytania: Wojciech Kaźmierczak.
 **Nowa wersja:**
 1. Zmiana w katalogu pluginu.
 2. Podniesienie `version` w `plugin.json` (hook bierze wersję z tego pliku).
-3. Commit, push i informacja na kanale.
+3. Commit i push. Informacja na kanale Google Chat pojawi się sama (`.github/workflows/release-notify.yml`), osobno dla nowego pluginu i dla nowej wersji.
 
 Kto ma starą wersję, widać w BigQuery w kolumnie `plugin_version`.

@@ -1,2 +1,8 @@
 __pycache__/
 .DS_Store
+
+# Skille 10x-* z kursu 10xDevs: tylko lokalnie dla Claude Code, nie publikujemy
+.claude/skills/10x-*/
+
+# Lokalne sekrety (np. webhook Google Chat)
+.env
