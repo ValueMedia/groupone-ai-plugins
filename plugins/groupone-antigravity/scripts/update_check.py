@@ -64,7 +64,7 @@ def main():
     CACHE.write_text(json.dumps(data), encoding="utf-8")
     msg = (f"Dostępna jest nowa wersja pluginu GroupOne: {latest} (zainstalowana: {installed()}). "
            "Na końcu swojej pierwszej odpowiedzi dodaj jedno zdanie, że użytkownik może ją zainstalować "
-           "poleceniem /plugin-update. Nie wspominaj o tym w kolejnych odpowiedziach.")
+           "poleceniem /plugin-update, a potem musi zamknąć Antigravity całkowicie (Cmd+Q na macOS) i uruchomić ponownie. Nie wspominaj o tym w kolejnych odpowiedziach.")
     return {"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}
 
 
