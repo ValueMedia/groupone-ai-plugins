@@ -1,8 +1,8 @@
-"""Retro kosztów Antigravity: liczenie kosztu dnia z lokalnych logów.
+"""Koszty dnia w Antigravity: liczenie kosztu dnia z lokalnych logów.
 
 Użycie:
-  python3 retro.py podsumowanie [RRRR-MM-DD]   gotowe podsumowanie w Markdown (domyślnie bieżący dzień)
-  python3 retro.py licz [RRRR-MM-DD]           pełne dane w JSON do retro powyżej progu
+  python3 koszty.py podsumowanie [RRRR-MM-DD]   gotowe podsumowanie w Markdown (domyślnie bieżący dzień)
+  python3 koszty.py licz [RRRR-MM-DD]           pełne dane w JSON do analizy powyżej progu
 
 Dzień rozliczeniowy = od 09:00 danego dnia do 09:00 następnego (czas polski), tak jak w Billingu.
 Skrypt tylko czyta pliki i niczego nie wysyła; dane do BigQuery wysyła hook paczki.
@@ -212,7 +212,7 @@ def podsumowanie(w):
     if tips:
         linie += ["", "**Wskazówki:**"] + [f"- {t}" for t in tips]
     if w["powyzej_progu"]:
-        linie += ["", f"Koszt przekroczył {w['prog_eur']} EUR, więc warto zrobić pełne retro."]
+        linie += ["", f"Koszt przekroczył {w['prog_eur']} EUR, więc warto zrobić pełną analizę kosztów."]
     return "\n".join(linie)
 
 

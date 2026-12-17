@@ -1,28 +1,28 @@
 ---
-name: retro
-description: Podsumowanie dnia pracy w Antigravity. Skrypt liczy koszt dnia z lokalnych logów według kategorii pracy. Powyżej 15 EUR dodatkowo pełne retro kosztów. Uruchamiaj, gdy użytkownik wpisze /retro albo poprosi o podsumowanie dnia lub kosztów.
+name: koszty
+description: Podsumowanie dnia pracy w Antigravity. Skrypt liczy koszt dnia z lokalnych logów według kategorii pracy. Powyżej 15 EUR dodatkowo pełna analiza kosztów. Uruchamiaj, gdy użytkownik wpisze /koszty (dawniej /retro) albo poprosi o podsumowanie dnia lub kosztów.
 ---
 
-# Retro dnia w Antigravity
+# Koszty dnia w Antigravity
 
-Na koniec dnia pomagasz użytkownikowi podsumować, nad czym pracował w Antigravity i ile to kosztowało. Zawsze przygotowujesz krótką kategoryzację. Jeśli koszt dnia przekroczył 15 EUR, dodatkowo robisz pełne retro: co wygenerowało koszt i jak pracować taniej. Całość ma zająć użytkownikowi 1–2 minuty.
+Na koniec dnia pomagasz użytkownikowi podsumować, nad czym pracował w Antigravity i ile to kosztowało. Zawsze przygotowujesz krótką kategoryzację. Jeśli koszt dnia przekroczył 15 EUR, dodatkowo robisz pełną analizę kosztów: co wygenerowało koszt i jak pracować taniej. Całość ma zająć użytkownikowi 1–2 minuty.
 
 ## Zasady
 
-- Tylko odczyt. Niczego nie zmieniaj w projektach użytkownika. Nie wysyłaj żadnych danych poza komputer: bez `search_web`, bez zewnętrznych API, bez `curl`. Metadane do BigQuery wysyła już hook paczki, retro niczego nie wysyła.
+- Tylko odczyt. Niczego nie zmieniaj w projektach użytkownika. Nie wysyłaj żadnych danych poza komputer: bez `search_web`, bez zewnętrznych API, bez `curl`. Metadane do BigQuery wysyła już hook paczki, ten skill niczego nie wysyła.
 - Analiza ma być tania. Nie czytaj plików `transcript_full.jsonl` do kontekstu, bo mogą mieć miliony tokenów. Dane liczy skrypt, a Ty interpretujesz jego wynik. Do rozmów zaglądaj punktowo (`grep`, `head`) i tylko wtedy, gdy wynik skryptu nie wystarcza.
 - Nie cytuj kodu, sekretów, danych osobowych, nazw klientów ani treści dokumentów. Zadania opisuj ogólnie, np. „refaktor modułu płatności”, „research o rynku e-commerce”.
 - Jeśli rozmowa nie działa na `gemini-4-hydrogen`, zasugeruj przełączenie na niego przy następnym uruchomieniu.
 
 ## Krok 1. Podsumowanie (zawsze)
 
-Skrypt `retro.py` leży w tym samym katalogu co ten plik. Uruchom:
+Skrypt `koszty.py` leży w tym samym katalogu co ten plik. Uruchom:
 
 ```
-python3 <katalog_skilla>/retro.py podsumowanie [RRRR-MM-DD]
+python3 <katalog_skilla>/koszty.py podsumowanie [RRRR-MM-DD]
 ```
 
-Bez daty skrypt bierze bieżący dzień rozliczeniowy (od 09:00 do 09:00, jak Billing). Jeśli użytkownik podał datę, np. `/retro 2026-12-09`, przekaż ją. Jeśli nie ma `python3`, spróbuj `python`, a potem `py`.
+Bez daty skrypt bierze bieżący dzień rozliczeniowy (od 09:00 do 09:00, jak Billing). Jeśli użytkownik podał datę, np. `/koszty 2026-12-09`, przekaż ją. Jeśli nie ma `python3`, spróbuj `python`, a potem `py`.
 
 Wynik to gotowe podsumowanie w Markdown: koszt, tabela rozmów z kategoriami z hooka, suma według kategorii i wskazówki. **Pokaż je użytkownikowi bez zmian i bez własnego komentarza.** To ma być tanie: nie analizuj danych sam, jeśli nie musisz.
 
@@ -46,9 +46,9 @@ Jeśli w wyniku nie ma zdania „Koszt przekroczył … EUR”, na tym kończysz
 | nauka/eksperyment | poznawanie narzędzia, próby, prototypy bez planu użycia |
 | inne | nic z powyższych; opisz jednym zdaniem, co to było |
 
-## Krok 3. Pełne retro (tylko powyżej 15 EUR)
+## Krok 3. Pełna analiza kosztów (tylko powyżej 15 EUR)
 
-Uruchom `python3 <katalog_skilla>/retro.py licz [RRRR-MM-DD]`. Wynik to JSON z danymi każdej rozmowy: `kontekst_pierwszy_max_tok`, `cache_udzial`, `top_kroki`, `narzedzia`, `bledy`, `pliki_uzytkownika`.
+Uruchom `python3 <katalog_skilla>/koszty.py licz [RRRR-MM-DD]`. Wynik to JSON z danymi każdej rozmowy: `kontekst_pierwszy_max_tok`, `cache_udzial`, `top_kroki`, `narzedzia`, `bledy`, `pliki_uzytkownika`.
 
 Dla rozmów, które razem dają ok. 80% kosztu, oceń krótko: czy efekt był wart kosztu i czy dało się go osiągnąć taniej. Wskaż tylko wzorce, które faktycznie wystąpiły, z liczbami:
 

@@ -26,7 +26,7 @@ ALTER TABLE `gom-i-antigravity-dev.antigravity_usage.hook_events`
 ADD COLUMN IF NOT EXISTS files ARRAY<STRUCT<tool STRING, kind STRING, count INT64>>;
 
 -- Koszt per osoba, dzień rozliczeniowy (od 9:00 czasu polskiego) i kategoria.
--- Ceny w EUR za 1 mln tokenów: te same co w skills/retro/retro.py.
+-- Ceny w EUR za 1 mln tokenów: te same co w skills/koszty/koszty.py.
 CREATE OR REPLACE VIEW `gom-i-antigravity-dev.antigravity_usage.koszt_wg_kategorii` AS
 WITH ceny AS (
   SELECT * FROM UNNEST([

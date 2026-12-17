@@ -1,7 +1,7 @@
 """Hook Stop: zapisuje metadane zakończonej tury agenta (model, tokeny, kategoria zadania) i wysyła je do BigQuery.
 
 Czyta JSON z stdin (conversationId, transcriptPath), dolicza kroki modelu, których jeszcze nie zapisał,
-i dopisuje wiersze do ~/.gemini/groupone/usage.jsonl (lokalnie, dla /retro) oraz do outbox.jsonl.
+i dopisuje wiersze do ~/.gemini/groupone/usage.jsonl (lokalnie, dla /koszty) oraz do outbox.jsonl.
 Outbox wysyła na endpoint INGEST_URL (Cloud Function zapisująca do BigQuery) z tokenem Google osoby
 (auth.py; przy pierwszej wysyłce otwiera się jednorazowe logowanie). Gdy wysyłka się nie uda, wiersze czekają
 do następnej tury. Nie zapisuje ani nie wysyła treści rozmowy ani promptów.

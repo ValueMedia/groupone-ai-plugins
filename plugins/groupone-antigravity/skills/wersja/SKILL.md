@@ -14,7 +14,7 @@ description: Pokazuje zainstalowaną wersję pluginu GroupOne, jego skille i sta
 <displayName>, wersja <version>
 Skille: /<skill>, /<skill>, …
 Pomiar kosztów: <stan>
-Aktualizacja: uruchom ponownie linię instalacyjną z README i zrestartuj Antigravity.
+Aktualizacja: wpisz /aktualizuj.
 ```
 
 `<stan>` ustal, sprawdzając warunki po kolei i biorąc pierwszy pasujący:

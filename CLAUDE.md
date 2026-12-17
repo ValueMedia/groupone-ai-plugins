@@ -6,7 +6,7 @@ Firmowe pluginy GroupOne dla Google Antigravity (edycja Enterprise, projekt GCP 
 
 | Ścieżka | Co to |
 |---|---|
-| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: `rules/AGENTS.md` (zasady i tag kategorii), `hooks.json` + `scripts/log_usage.py` (pomiar), `scripts/auth.py` (logowanie Google), `skills/retro/` (`/retro`) |
+| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: `rules/AGENTS.md` (zasady i tag kategorii), `hooks.json` + `scripts/log_usage.py` (pomiar), `scripts/auth.py` (logowanie Google), `skills/koszty/` (`/koszty`) |
 | `admin/` | Infrastruktura: Cloud Function `ingest/`, `bigquery.sql`, `deploy.sh`. U użytkowników się nie instaluje |
 | `install.sh`, `install.ps1` | Kopiują pluginy z `plugins/` do `~/.gemini/config/plugins/` (macOS i Linux, Windows). Uruchomione jedną linią z sieci (`curl … \| bash`, `irm … \| iex`) pobierają paczkę z gałęzi `main`. `install.ps1` instaluje Pythona przez `winget`, a komunikaty ma bez polskich znaków (PowerShell 5.1). |
 | `README.md` | Instrukcja dla użytkownika, a na dole sekcja dla opiekunów |
@@ -14,7 +14,7 @@ Firmowe pluginy GroupOne dla Google Antigravity (edycja Enterprise, projekt GCP 
 ## Przepływ danych
 
 ```
-Antigravity (zdarzenie Stop) → log_usage.py → ~/.gemini/groupone/usage.jsonl (lokalnie, dla /retro)
+Antigravity (zdarzenie Stop) → log_usage.py → ~/.gemini/groupone/usage.jsonl (lokalnie, dla /koszty)
                                             → outbox.jsonl → POST z tokenem Google → Cloud Function
                                               antigravity-usage-ingest (europe-central2) → BigQuery
                                               gom-i-antigravity-dev.antigravity_usage.hook_events (EU)
@@ -52,10 +52,10 @@ echo "{\"conversationId\":\"test\",\"transcriptPath\":\"$TR\"}" | HOME=$T python
 cat $T/.gemini/groupone/usage.jsonl; rm -rf $T
 ```
 
-**`/retro` lokalnie:**
+**`/koszty` lokalnie:**
 
 ```bash
-python3 plugins/groupone-antigravity/skills/retro/retro.py licz
+python3 plugins/groupone-antigravity/skills/koszty/koszty.py licz
 ```
 
 **Instalacja u siebie:**
@@ -87,7 +87,7 @@ Wdrożenie: `bq query … < bigquery.sql`, a potem ponowne wdrożenie funkcji. S
 - **zsh:** `"$P:antigravity_usage"` psuje nazwę, bo `:a` to modyfikator ścieżki. Pisz `"${P}:antigravity_usage"`.
 - **Repozytorium jest publiczne**, więc nie wpisujemy do niego nazwisk osób z dostępem do danych.
 - **Dostęp do odczytu** zbioru `antigravity_usage`: osoby z rolą READER na zbiorze (`bq show`, pole `access`) oraz właściciele projektu. Osoby z rolą Viewer albo Editor w projekcie celowo nie mają dostępu. Dodanie osoby: `GRANT \`roles/bigquery.dataViewer\` ON SCHEMA … TO 'user:…'`, jak w `admin/README.md`.
-- **Ceny** w EUR za 1 mln tokenów (input / cache / output): Neon 3,00 / 0,15 / 15,02; Carbon i Argon 4,01 / 0,20 / 20,03; Hydrogen 1,50 / 0,075 / 7,51; Flash 1,50 / 0,15 / 7,51. Są w `retro.py` i w widoku `koszt_wg_kategorii` i trzeba je zmieniać w obu miejscach naraz.
+- **Ceny** w EUR za 1 mln tokenów (input / cache / output): Neon 3,00 / 0,15 / 15,02; Carbon i Argon 4,01 / 0,20 / 20,03; Hydrogen 1,50 / 0,075 / 7,51; Flash 1,50 / 0,15 / 7,51. Są w `koszty.py` i w widoku `koszt_wg_kategorii` i trzeba je zmieniać w obu miejscach naraz.
 
 ## Pomysły na kolejne wersje
 

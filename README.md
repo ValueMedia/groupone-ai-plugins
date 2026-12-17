@@ -1,6 +1,6 @@
 # Paczka GroupOne dla Antigravity
 
-Paczka pilnuje zasad taniej pracy, oznacza kategorię każdego zadania i daje skill `/retro` z podsumowaniem dnia. Dzięki niej wiemy, ile kosztują poszczególne rodzaje pracy.
+Paczka pilnuje zasad taniej pracy, oznacza kategorię każdego zadania i daje skill `/koszty` z podsumowaniem dnia. Dzięki niej wiemy, ile kosztują poszczególne rodzaje pracy.
 
 ## Instalacja (5 minut, raz)
 
@@ -54,7 +54,7 @@ Najczęstsze problemy:
 ## Jak korzystać
 
 - **Pracuj normalnie.** Agent zaczyna zadanie od linii `[kategoria: …]`. Jeśli kategoria jest zła, napisz np. „to jest implementacja”.
-- **Na koniec dnia wpisz `/retro`.** Dostaniesz koszt dnia według kategorii, a powyżej 15 EUR także wskazówki, jak pracować taniej.
+- **Na koniec dnia wpisz `/koszty`.** Dostaniesz koszt dnia według kategorii, a powyżej 15 EUR także wskazówki, jak pracować taniej.
 - **Pięć zasad:**
   1. Zaczynaj od Hydrogena lub Neona.
   2. Jedno zadanie to jedna rozmowa.
@@ -64,9 +64,9 @@ Najczęstsze problemy:
 
 ## Aktualizacja
 
-Gdy na kanale Antigravity pojawi się nowa wersja:
+Gdy na kanale Antigravity pojawi się nowa wersja, wpisz w Antigravity `/aktualizuj` i zrestartuj aplikację. Możesz też uruchomić ponownie tę samą linię co przy instalacji.
 
-uruchom ponownie tę samą linię co przy instalacji i zrestartuj Antigravity.
+Skill `/retro` nazywa się od wersji 0.4.0 `/koszty`.
 
 ## Co zbieramy
 
@@ -80,7 +80,7 @@ Pytania: Wojciech Kaźmierczak.
 
 | Katalog | Co zawiera |
 |---|---|
-| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/retro`, `/wersja` |
+| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/koszty`, `/wersja`, `/aktualizuj` |
 | `admin/` | Cloud Function, BigQuery i uprawnienia; nie instaluje się u użytkowników ([README](admin/README.md)) |
 | `install.sh`, `install.ps1` | Instalują wybrane pluginy (macOS i Linux, Windows). Z klonu: `bash install.sh <plugin> [...]`, domyślnie bazowy. Uruchomione jedną linią z sieci pobierają paczkę z gałęzi `main`. |
 
