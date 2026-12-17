@@ -64,9 +64,9 @@ Najczęstsze problemy:
 
 ## Aktualizacja
 
-Gdy pojawi się nowa wersja, agent wspomni o niej na początku rozmowy (najwyżej raz dziennie). Wpisz wtedy w Antigravity `/aktualizuj` i zrestartuj aplikację. Możesz też uruchomić ponownie tę samą linię co przy instalacji.
+Gdy pojawi się nowa wersja, agent wspomni o niej na początku rozmowy (najwyżej raz dziennie). Wpisz wtedy w Antigravity `/plugin-update` i zrestartuj aplikację. Możesz też uruchomić ponownie tę samą linię co przy instalacji.
 
-Skill `/retro` nazywa się od wersji 0.4.0 `/koszty`.
+Skill `/retro` nazywa się od wersji 0.4.0 `/koszty`, a `/aktualizuj` od wersji 0.4.2 `/plugin-update`.
 
 ## Co zbieramy
 
@@ -80,7 +80,7 @@ Pytania: Wojciech Kaźmierczak.
 
 | Katalog | Co zawiera |
 |---|---|
-| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/koszty`, `/wersja`, `/aktualizuj` |
+| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/koszty`, `/wersja`, `/plugin-update` |
 | `admin/` | Cloud Function, BigQuery i uprawnienia; nie instaluje się u użytkowników ([README](admin/README.md)) |
 | `install.sh`, `install.ps1` | Instalują wybrane pluginy (macOS i Linux, Windows). Z klonu: `bash install.sh <plugin> [...]`, domyślnie bazowy. Uruchomione jedną linią z sieci pobierają paczkę z gałęzi `main`. |
 

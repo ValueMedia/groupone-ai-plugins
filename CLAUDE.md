@@ -70,7 +70,7 @@ Potem restart Antigravity.
 1. Podnieś `version` w `plugins/<plugin>/plugin.json`. Hook czyta wersję z tego pliku, a w BigQuery trafia ona do kolumny `plugin_version`.
 2. `bash install.sh` i test w Antigravity.
 3. Commit i push.
-4. Ogłoszenie na kanale. Użytkownicy aktualizują, uruchamiając ponownie linię instalacyjną z README. Push na `main` od razu trafia do każdego, kto ją uruchomi.
+4. Ogłoszenie na kanale. Użytkownicy aktualizują przez `/plugin-update` albo ponownie uruchamiając linię instalacyjną z README. Push na `main` od razu trafia do każdego, kto ją uruchomi.
 
 **Nowe pole w danych** wymaga zmian w trzech miejscach naraz:
 1. `log_usage.py`;

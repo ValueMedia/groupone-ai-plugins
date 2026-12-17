@@ -3,7 +3,7 @@
 refresh() woła hook Stop (log_usage.py): najwyżej raz na 6 godzin pobiera plugin.json z gałęzi main
 i zapisuje najnowszą wersję w ~/.gemini/groupone/latest_version.json. Niczego nie wysyła.
 Hook SessionStart (ten skrypt) tylko czyta zapisaną wersję, żeby nie opóźniać startu rozmowy,
-i najwyżej raz dziennie każe agentowi wspomnieć o /aktualizuj.
+i najwyżej raz dziennie każe agentowi wspomnieć o /plugin-update.
 """
 import json
 import sys
@@ -64,7 +64,7 @@ def main():
     CACHE.write_text(json.dumps(data), encoding="utf-8")
     msg = (f"Dostępna jest nowa wersja pluginu GroupOne: {latest} (zainstalowana: {installed()}). "
            "Na końcu swojej pierwszej odpowiedzi dodaj jedno zdanie, że użytkownik może ją zainstalować "
-           "poleceniem /aktualizuj. Nie wspominaj o tym w kolejnych odpowiedziach.")
+           "poleceniem /plugin-update. Nie wspominaj o tym w kolejnych odpowiedziach.")
     return {"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}
 
 

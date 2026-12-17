@@ -1,6 +1,6 @@
 ---
-name: aktualizuj
-description: Aktualizuje plugin GroupOne do najnowszej wersji, uruchamiając oficjalny instalator z README. Uruchamiaj, gdy użytkownik wpisze /aktualizuj albo poprosi o aktualizację pluginu GroupOne.
+name: plugin-update
+description: Aktualizuje plugin GroupOne do najnowszej wersji, uruchamiając oficjalny instalator z README. Uruchamiaj, gdy użytkownik wpisze /plugin-update (dawniej /aktualizuj) albo poprosi o aktualizację pluginu GroupOne.
 ---
 
 # Aktualizacja pluginu GroupOne

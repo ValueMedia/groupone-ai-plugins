@@ -8,10 +8,10 @@ Paczka startowa dla osób pracujących w Antigravity. Pilnuje za Ciebie zasad ta
 |---|---|
 | `rules/AGENTS.md` | Zasady dla agenta, zawsze włączone: oszczędne czytanie plików, ostrzeżenie przy drogim modelu do prostych zadań, przerywanie pętli, krótkie odpowiedzi. Agent dodaje też jedną linię `[kategoria: …]` na początku zadania. |
 | `hooks.json` + `scripts/log_usage.py` | Hook `Stop`: po każdej turze agenta zapisuje model, liczbę tokenów i kategorię w `~/.gemini/groupone/usage.jsonl` i wysyła je do firmowego BigQuery. Bez treści rozmowy. Gdy wysyłka się nie uda, dane czekają w `outbox.jsonl` do następnej tury. |
-| `scripts/update_check.py` | Hook `SessionStart`: gdy na GitHubie jest nowsza wersja, agent raz dziennie podpowiada `/aktualizuj`. Wersję sprawdza hook `Stop` najwyżej co 6 godzin; nic nie wysyła. |
+| `scripts/update_check.py` | Hook `SessionStart`: gdy na GitHubie jest nowsza wersja, agent raz dziennie podpowiada `/plugin-update`. Wersję sprawdza hook `Stop` najwyżej co 6 godzin; nic nie wysyła. |
 | `skills/koszty/` | `/koszty`: koszt dnia według kategorii z lokalnych logów, a powyżej 15 EUR pełna analiza z przyczynami i wskazówkami. |
 | `skills/wersja/` | `/wersja`: wersja pluginu i stan pomiaru (hook, logowanie Google, wysyłka). |
-| `skills/aktualizuj/` | `/aktualizuj`: uruchamia instalator z README i podaje nową wersję. |
+| `skills/plugin-update/` | `/plugin-update`: uruchamia instalator z README i podaje nową wersję. |
 
 ## Instalacja i aktualizacja
 

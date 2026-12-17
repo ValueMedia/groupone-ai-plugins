@@ -17,7 +17,7 @@ Pomiar kosztów: <stan>
 Aktualizacja: <aktualizacja>
 ```
 
-`<aktualizacja>`: jeśli pole `nowa_wersja` nie jest puste, „dostępna wersja <nowa_wersja>, wpisz /aktualizuj”, inaczej „wpisz /aktualizuj, żeby sprawdzić nowszą wersję”.
+`<aktualizacja>`: jeśli pole `nowa_wersja` nie jest puste, „dostępna wersja <nowa_wersja>, wpisz /plugin-update”, inaczej „wpisz /plugin-update, żeby sprawdzić nowszą wersję”.
 
 `<stan>` ustal, sprawdzając warunki po kolei i biorąc pierwszy pasujący:
 
