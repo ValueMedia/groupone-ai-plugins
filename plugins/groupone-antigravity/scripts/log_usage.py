@@ -139,7 +139,8 @@ def main():
     # znacznik uruchomienia: /wersja po nim poznaje, czy Antigravity w ogóle wywołuje hook
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / "last_run").write_text(time.strftime("%Y-%m-%d %H:%M"))
-    payload = json.load(sys.stdin)
+    # Antigravity wysyła UTF-8, a Python na Windowsie czyta stdin w cp1250: psuło to ścieżki z polskimi znakami
+    payload = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"))
     if (DIR / "debug").exists():
         # Tryb diagnostyczny (włącza plik ~/.gemini/groupone/debug): pełne wejście hooka, tylko lokalnie.
         # Zawiera m.in. ostatnie polecenie użytkownika, więc nie włączać na stałe.

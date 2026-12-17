@@ -41,10 +41,10 @@ Ręczne logowanie (przy błędzie wyślij zrzut ekranu terminala):
 python3 ~/.gemini/config/plugins/groupone-antigravity/scripts/auth.py login
 ```
 
-**Windows** (PowerShell; jeśli `py` nie działa, wpisz `python`):
+**Windows:** otwórz nowe okno PowerShell i uruchom ponownie linię instalacyjną. Instalator sam znajdzie Pythona (albo go zainstaluje) i na końcu otworzy logowanie:
 
 ```powershell
-py "$HOME\.gemini\config\plugins\groupone-antigravity\scripts\auth.py" login
+irm https://raw.githubusercontent.com/ValueMedia/groupone-ai-plugins/main/install.ps1 | iex
 ```
 
 Najczęstsze problemy:

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "groupone-antigravity",
   "displayName": "GroupOne: start w Antigravity",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Zasady taniej pracy, oznaczanie kategorii zadań, pomiar kosztów i skill /retro z podsumowaniem dnia.",
   "author": {
     "name": "Wojciech Kaźmierczak"
