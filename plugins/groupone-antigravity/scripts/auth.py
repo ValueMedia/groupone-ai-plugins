@@ -159,7 +159,16 @@ def status():
     return {"hook_uruchomiony": time.strftime("%Y-%m-%d %H:%M", time.localtime(max(times))) if times else "",
             "zalogowany": bool(data.get("refresh_token")), "email": data.get("email"),
             "ostatnia_wysylka": _last_line(d / "last_sent"), "w_kolejce": queued,
-            "ostatni_blad_hooka": _last_line(d / "error.log"), "logowanie_w_tle": _last_line(d / "login.log")}
+            "ostatni_blad_hooka": _last_line(d / "error.log"), "logowanie_w_tle": _last_line(d / "login.log"),
+            "nowa_wersja": _newer_version()}
+
+
+def _newer_version():
+    try:
+        import update_check
+        return update_check.newer() or ""
+    except Exception:
+        return ""
 
 
 if __name__ == "__main__":

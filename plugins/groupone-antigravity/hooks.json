@@ -1,7 +1,20 @@
 {
   "groupone-usage-log": {
     "Stop": [
-      { "type": "command", "command": "python3 ./scripts/log_usage.py || python ./scripts/log_usage.py || py ./scripts/log_usage.py", "timeout": 15 }
+      {
+        "type": "command",
+        "command": "python3 ./scripts/log_usage.py || python ./scripts/log_usage.py || py ./scripts/log_usage.py",
+        "timeout": 15
+      }
+    ]
+  },
+  "groupone-update-check": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/update_check.py || python ./scripts/update_check.py || py ./scripts/update_check.py",
+        "timeout": 5
+      }
     ]
   }
 }

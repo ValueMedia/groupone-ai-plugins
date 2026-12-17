@@ -6,7 +6,7 @@ Firmowe pluginy GroupOne dla Google Antigravity (edycja Enterprise, projekt GCP 
 
 | Ścieżka | Co to |
 |---|---|
-| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: `rules/AGENTS.md` (zasady i tag kategorii), `hooks.json` + `scripts/log_usage.py` (pomiar), `scripts/auth.py` (logowanie Google), `skills/koszty/` (`/koszty`) |
+| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: `rules/AGENTS.md` (zasady i tag kategorii), `hooks.json` + `scripts/log_usage.py` (pomiar), `scripts/auth.py` (logowanie Google), `scripts/update_check.py` (podpowiedź o nowej wersji przy `SessionStart`), `skills/koszty/` (`/koszty`) |
 | `admin/` | Infrastruktura: Cloud Function `ingest/`, `bigquery.sql`, `deploy.sh`. U użytkowników się nie instaluje |
 | `install.sh`, `install.ps1` | Kopiują pluginy z `plugins/` do `~/.gemini/config/plugins/` (macOS i Linux, Windows). Uruchomione jedną linią z sieci (`curl … \| bash`, `irm … \| iex`) pobierają paczkę z gałęzi `main`. `install.ps1` instaluje Pythona przez `winget`, a komunikaty ma bez polskich znaków (PowerShell 5.1). |
 | `README.md` | Instrukcja dla użytkownika, a na dole sekcja dla opiekunów |
@@ -91,6 +91,5 @@ Wdrożenie: `bq query … < bigquery.sql`, a potem ponowne wdrożenie funkcji. S
 
 ## Pomysły na kolejne wersje
 
-- Hook przy `SessionStart`, który podpowiada o nowej wersji pluginu.
 - Pluginy domenowe: dev (design system, standardy React i Angular), dane i analityka, budowa agentów dla Gemini Enterprise.
 - Ponytail (github.com/DietrichGebert/ponytail) jako polecany plugin, po sprawdzeniu instalacji bez `agy`.

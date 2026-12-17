@@ -14,8 +14,10 @@ description: Pokazuje zainstalowaną wersję pluginu GroupOne, jego skille i sta
 <displayName>, wersja <version>
 Skille: /<skill>, /<skill>, …
 Pomiar kosztów: <stan>
-Aktualizacja: wpisz /aktualizuj.
+Aktualizacja: <aktualizacja>
 ```
+
+`<aktualizacja>`: jeśli pole `nowa_wersja` nie jest puste, „dostępna wersja <nowa_wersja>, wpisz /aktualizuj”, inaczej „wpisz /aktualizuj, żeby sprawdzić nowszą wersję”.
 
 `<stan>` ustal, sprawdzając warunki po kolei i biorąc pierwszy pasujący:
 

@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import auth  # noqa: E402
+import update_check  # noqa: E402
 
 INGEST_URL = "https://antigravity-usage-ingest-n5fdyn52bq-lm.a.run.app"  # adres wypisuje admin/deploy.sh; pusty = tylko zapis lokalny
 PLUGIN_VERSION = json.loads((Path(__file__).parent.parent / "plugin.json").read_text())["version"]
@@ -162,6 +163,7 @@ def main():
                 h.write(lines)
     STATE.write_text(json.dumps(state))
     send_outbox()
+    update_check.refresh()
 
 
 if __name__ == "__main__":

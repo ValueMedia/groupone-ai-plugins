@@ -64,7 +64,7 @@ Najczęstsze problemy:
 
 ## Aktualizacja
 
-Gdy na kanale Antigravity pojawi się nowa wersja, wpisz w Antigravity `/aktualizuj` i zrestartuj aplikację. Możesz też uruchomić ponownie tę samą linię co przy instalacji.
+Gdy pojawi się nowa wersja, agent wspomni o niej na początku rozmowy (najwyżej raz dziennie). Wpisz wtedy w Antigravity `/aktualizuj` i zrestartuj aplikację. Możesz też uruchomić ponownie tę samą linię co przy instalacji.
 
 Skill `/retro` nazywa się od wersji 0.4.0 `/koszty`.
 
