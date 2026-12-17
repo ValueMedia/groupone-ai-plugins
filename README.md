@@ -54,7 +54,7 @@ Pytania: Wojciech Kaźmierczak.
 
 | Katalog | Co zawiera |
 |---|---|
-| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/retro` |
+| `plugins/groupone-antigravity/` | Plugin bazowy dla wszystkich: reguły, hook pomiaru, `/retro`, `/wersja` |
 | `admin/` | Cloud Function, BigQuery i uprawnienia; nie instaluje się u użytkowników ([README](admin/README.md)) |
 | `install.sh`, `install.ps1` | Instalują wybrane pluginy (macOS i Linux, Windows). Z klonu: `bash install.sh <plugin> [...]`, domyślnie bazowy. Uruchomione jedną linią z sieci pobierają paczkę z gałęzi `main`. |
 
